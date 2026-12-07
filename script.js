@@ -1,42 +1,19 @@
 const langButtons = document.querySelectorAll('.lang-btn');
 
-// 언어를 불러오고 적용하는 함수
 async function changeLanguage(lang) {
     try {
-        // 1. JSON 파일 가져오기
         const response = await fetch(`./lang/${lang}.json`);
         if (!response.ok) throw new Error('파일을 찾을 수 없어!');
         const data = await response.json();
 
-        // 2. 텍스트 변경 (data-i18n 속성 기준)
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
-            if (data[key]) {
-                const rawValue = data[key];
-
-                // [단어](루비) 패턴을 <ruby> 태그로 변환하는 정규표현식
-                const rubyConverted = rawValue.replace(/\[(.+?)\]\((.+?)\)/g, '<ruby>$1<rt>$2</rt></ruby>');
-
-                if (el.tagName === 'TITLE') {
-                    document.title = rawValue.replace(/\[(.+?)\]\((.+?)\)/g, '$1');
-                } else {
-                    el.innerHTML = rubyConverted;
-                }
-            }
+            if (data[key]) el.innerHTML = data[key];
         });
 
-        // 3. 폰트 변경을 위해 body 클래스 교체
         document.body.className = `lang-${lang}`;
-
-        // 4. 버튼 활성화 상태 업데이트
-        langButtons.forEach(btn => {
-            btn.classList.toggle('active', btn.getAttribute('data-value') === lang);
-        });
-
-        // 5. 언어 설정 저장
+        langButtons.forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-value') === lang));
         localStorage.setItem('preferredLang', lang);
-
-        // 6. 바뀐 제목으로 목차 다시 그리기
         renderToc();
 
     } catch (error) {

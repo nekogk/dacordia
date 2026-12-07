@@ -1,6 +1,6 @@
 {
   "title": "다코 | 노란토끼",
-  "nickname": "김래연 / 다코",
+  "nickname": "다코",
   "h_lang": "언어",
   "lang_ko": "한국어는 원어민으로서 사용해요!",
   "lang_en": "영어는 듣고 읽을 수는 있지만 작문하기를 어려워해요!",
@@ -37,6 +37,7 @@
   "site_sluqecu_map": "가상도시 지도",
   "site_blog": "블로그",
   "site_wiki": "가상세계 위키",
+  "site_raceda": "라체다",
   "site_email": "이메일",
   "site_discord": "디스코드",
   "site_community": "커뮤니티",
