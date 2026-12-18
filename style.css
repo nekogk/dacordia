@@ -228,7 +228,6 @@ a:focus-visible {
   height: fit-content;
   width: fit-content;
   padding: 0.5rem 1rem;
-  padding-left: calc(1rem + 4px);
   background: var(--bg);
   font-family: var(--sans-font);
   border: 1px solid var(--line);
